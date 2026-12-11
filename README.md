@@ -162,6 +162,11 @@ If you find this extension helpful:
 
 ## Release Notes
 
+### 1.7.1
+
+- **Mermaid 12.4.1** — the bundled diagram library is updated from 12.3.0
+- **Dev dependency advisories cleared** — `cross-spawn`, `dompurify` and `minimatch` advisories reported by `npm audit` are resolved. These packages are build / test tools only and are not shipped in the extension; the DOMPurify copy bundled inside Mermaid is unaffected because the advisories require `SAFE_FOR_TEMPLATES`, which is not enabled
+
 ### 1.7.0
 
 - **Mermaid 12.3.0** — the bundled diagram library is updated from 12.2.0
