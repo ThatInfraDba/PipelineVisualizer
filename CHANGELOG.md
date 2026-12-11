@@ -2,6 +2,18 @@
 
 All notable changes to the "Pipeline Visualizer" extension will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- **Bundled Mermaid upgraded from 12.3.0 to 12.4.1**
+
+### Security
+- **Dev dependencies** — `npm audit` is clean again
+  - `cross-spawn` updated to 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; through `eslint`)
+  - `minimatch` updated to 11.0.12 (GHSA-3924-r96c-gp9w)
+  - `dompurify` (Mermaid dependency) updated to 3.5.1 in `node_modules` (GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j). Mermaid 12.4.1 still bundles DOMPurify 3.4.17 inside `mermaid.min.js`; both advisories need `SAFE_FOR_TEMPLATES`, which neither Mermaid nor the extension enables
+- `eslint` updated to 10.16.0 and `@types/node` to 26.6.12
+
 ## [1.7.0] - 2026-11-24
 
 Dependency maintenance; `npm audit` is clean again.
