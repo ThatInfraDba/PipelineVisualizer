@@ -2,7 +2,7 @@
 
 All notable changes to the "Pipeline Visualizer" extension will be documented in this file.
 
-## [Unreleased]
+## [1.7.1] - 2026-12-11
 
 ### Changed
 - **Bundled Mermaid upgraded from 12.3.0 to 12.4.1**
