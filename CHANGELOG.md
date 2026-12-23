@@ -2,6 +2,21 @@
 
 All notable changes to the "Pipeline Visualizer" extension will be documented in this file.
 
+## [1.7.2] - 2026-12-23
+
+Dependency maintenance; `npm audit` is clean again.
+
+### Changed
+- **`js-yaml` updated from 5.5.0 to 5.6.1** — the YAML parser shipped with the extension
+- `eslint` updated from 10.16.0 to 10.17.0
+- `typescript-eslint`, `@typescript-eslint/parser` and `@typescript-eslint/eslint-plugin` updated from 8.74.0 to 8.77.0
+- `@vscode/test-electron` updated from 3.1.0 to 4.0.0 (requires Node.js 24.5+ for running the tests)
+
+### Security
+- **Dev dependencies** — not shipped in the extension
+  - `es-toolkit` (Mermaid dependency) updated from 1.53.0 to 1.54.0 in `node_modules` (GHSA-mc5p-3gj7-h877). The `mermaid.min.js` bundled with the extension does not include the affected `compat` `template` function
+  - `semver` updated from 7.8.5 to 7.8.6 (GHSA-rfgr-cjwv-66j6; through `@vscode/test-electron` and `typescript-eslint`)
+
 ## [1.7.1] - 2026-12-11
 
 ### Changed
