@@ -162,6 +162,12 @@ If you find this extension helpful:
 
 ## Release Notes
 
+### 1.7.2
+
+- **YAML parser updated** — `js-yaml` 5.6.1 (from 5.5.0)
+- **Dependency updates** — eslint 10.17.0, typescript-eslint 8.77.0 and @vscode/test-electron 4.0.0
+- **Dev dependency advisories cleared** — `es-toolkit` and `semver` advisories reported by `npm audit` are resolved. Neither affects the shipped extension
+
 ### 1.7.1
 
 - **Mermaid 12.4.1** — the bundled diagram library is updated from 12.3.0
