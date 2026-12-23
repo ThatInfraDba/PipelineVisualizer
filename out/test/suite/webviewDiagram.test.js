@@ -174,5 +174,16 @@ suite('Dependency graph diagrams', () => {
         assert.ok(diagram.includes('S0["#lt;img src=x onerror=alert(1)#gt; #quot;quoted#quot;"]'), `Expected escaped label in:\n${diagram}`);
         assert.ok(!/^click /m.test(diagram), `Unexpected click callback in:\n${diagram}`);
     });
+    test('Clicking a diagram node scrolls to its stage (Mermaid 13 data-id)', () => {
+        const yaml = [
+            'stages:',
+            '- stage: Build',
+            '  jobs: [{ job: A, steps: [{ script: echo a }] }]',
+            '- stage: Deploy',
+            '  jobs: [{ job: B, steps: [{ script: echo b }] }]'
+        ].join('\n');
+        assert.strictEqual((0, webviewHarness_1.clickDiagramNode)('azure', yaml, 'S1'), 'S1');
+        assert.strictEqual((0, webviewHarness_1.clickDiagramNode)('azure', yaml, 'START'), undefined);
+    });
 });
 //# sourceMappingURL=webviewDiagram.test.js.map

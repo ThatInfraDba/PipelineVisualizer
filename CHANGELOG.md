@@ -2,6 +2,15 @@
 
 All notable changes to the "Pipeline Visualizer" extension will be documented in this file.
 
+## [1.8.0] - 2026-12-23
+
+Mermaid 13 upgrade.
+
+### Changed
+- **Bundled Mermaid upgraded from 12.4.1 to 13.0.0** — Mermaid 13 is split into `@mermaid-js/*` packages and renders labels as SVG text instead of HTML. The bundled `mermaid.min.js` shrinks from 5.5 MB to 2.5 MB and the packaged extension from 2.2 MB to 1.4 MB. The `initialize` / `run` calls and generated flowchart syntax work unchanged and render under the webview CSP without violations in all eight color themes
+- **Diagram look** — Mermaid 13 draws labels in Arial instead of Trebuchet MS and gives the Start / End nodes the Mermaid theme's fill and border
+- **Diagram node click handling** — Mermaid 13 no longer sets an `id` on flowchart nodes and puts the node id in `data-id` instead; click-to-scroll in `media/webview.js` now reads `data-id`. A webview test covers the click
+
 ## [1.7.2] - 2026-12-23
 
 Dependency maintenance; `npm audit` is clean again.

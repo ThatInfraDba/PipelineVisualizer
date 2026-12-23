@@ -1,5 +1,5 @@
 import * as assert from 'assert';
-import { assertRendered, renderInWebview } from './webviewHarness';
+import { assertRendered, clickDiagramNode, renderInWebview } from './webviewHarness';
 
 function diagramOf(html: string): string {
 	const match = html.match(/<div class="mermaid">([\s\S]*?)<\/div>/);
@@ -147,5 +147,17 @@ suite('Dependency graph diagrams', () => {
 		assert.ok(!diagram.includes('<img') && !diagram.includes('&lt;img'), `Expected escaped label in:\n${diagram}`);
 		assert.ok(diagram.includes('S0["#lt;img src=x onerror=alert(1)#gt; #quot;quoted#quot;"]'), `Expected escaped label in:\n${diagram}`);
 		assert.ok(!/^click /m.test(diagram), `Unexpected click callback in:\n${diagram}`);
+	});
+
+	test('Clicking a diagram node scrolls to its stage (Mermaid 13 data-id)', () => {
+		const yaml = [
+			'stages:',
+			'- stage: Build',
+			'  jobs: [{ job: A, steps: [{ script: echo a }] }]',
+			'- stage: Deploy',
+			'  jobs: [{ job: B, steps: [{ script: echo b }] }]'
+		].join('\n');
+		assert.strictEqual(clickDiagramNode('azure', yaml, 'S1'), 'S1');
+		assert.strictEqual(clickDiagramNode('azure', yaml, 'START'), undefined);
 	});
 });
