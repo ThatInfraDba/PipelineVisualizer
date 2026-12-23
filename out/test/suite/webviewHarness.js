@@ -34,6 +34,7 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderInWebview = renderInWebview;
+exports.clickDiagramNode = clickDiagramNode;
 exports.readSample = readSample;
 exports.assertRendered = assertRendered;
 const assert = __importStar(require("assert"));
@@ -51,13 +52,45 @@ const webviewScript = fs.readFileSync(path.join(extensionRoot, 'media', 'webview
 // `followUp` is extra code run inside the webview context after the first render,
 // e.g. to switch the selected Bitbucket pipeline and re-render.
 function renderInWebview(platform, yamlContent, followUp) {
+    const { context, getElement } = loadWebview(platform, yamlContent);
+    if (followUp) {
+        vm.runInContext(followUp, context);
+    }
+    return getElement('content').innerHTML;
+}
+// Renders the YAML, then clicks a rendered Mermaid node as Mermaid 13 emits it
+// (<g class="node" data-id="...">) and returns the id of the element scrolled to.
+function clickDiagramNode(platform, yamlContent, nodeId) {
+    const { getElement } = loadWebview(platform, yamlContent);
+    let scrolledTo;
+    const node = { dataset: { id: nodeId } };
+    const target = {
+        closest: (selector) => selector === '.mermaid g.node' ? node : null
+    };
+    for (const handler of getElement('content').listeners.click || []) {
+        handler({ target });
+    }
+    for (const [id, el] of Object.entries(getElement.all())) {
+        if (el.scrolled) {
+            scrolledTo = id;
+        }
+    }
+    return scrolledTo;
+}
+function loadWebview(platform, yamlContent) {
     const elements = {};
     const getElement = (id) => {
         if (!elements[id]) {
-            elements[id] = { innerHTML: '', textContent: '', style: {}, addEventListener: () => { } };
+            const listeners = {};
+            elements[id] = {
+                innerHTML: '', textContent: '', style: {}, listeners,
+                addEventListener: (type, handler) => { (listeners[type] || (listeners[type] = [])).push(handler); },
+                scrollIntoView: () => { elements[id].scrolled = true; }
+            };
         }
         return elements[id];
     };
+    getElement.all = () => elements;
     let messageHandler;
     const context = {
         acquireVsCodeApi: () => ({ postMessage: () => { } }),
@@ -110,10 +143,7 @@ function renderInWebview(platform, yamlContent, followUp) {
     assert.ok(messageHandler, 'webview.js did not register a message handler');
     // The extension strips custom tags (e.g. !reference, !Ref) before posting the YAML
     messageHandler({ data: { command: 'refreshData', yamlContent: (0, yamlParser_1.stripCustomTags)(yamlContent) } });
-    if (followUp) {
-        vm.runInContext(followUp, context);
-    }
-    return getElement('content').innerHTML;
+    return { context, getElement };
 }
 function readSample(file) {
     return fs.readFileSync(path.join(samplesDir, file), 'utf8');

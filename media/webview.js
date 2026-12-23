@@ -137,10 +137,10 @@
             const target = e.target.closest('[data-step]');
             if (target) { showStepDetails(target.dataset.step); return; }
             // Diagram nodes — Mermaid runs in strict mode, which ignores `click` callbacks.
-            // Mermaid renders node ids as <diagramId>-flowchart-<id>-<n>; our node ids contain no hyphens
+            // Mermaid 13 puts the flowchart node id in data-id (the element itself has no id)
             const node = e.target.closest('.mermaid g.node');
-            const match = node && /flowchart-([^-]+)-\d+$/.exec(node.id);
-            if (match && flowchartTargets[match[1]]) scrollToStage(flowchartTargets[match[1]]);
+            const nodeId = node && node.dataset.id;
+            if (nodeId && flowchartTargets[nodeId]) scrollToStage(flowchartTargets[nodeId]);
         });
 
         function escapeHtml(text) {
@@ -159,9 +159,8 @@
         // incoming edges start from START and nodes without outgoing edges lead to END,
         // so independent nodes render as parallel branches.
         // nodes: [{ id, label, color, scrollTo }]; edges: [[fromId, toId]]
-        // Labels come from the YAML. Mermaid entity-decodes the diagram source and renders labels
-        // as HTML, so HTML entities would still become markup; Mermaid's own #name; codes render
-        // as literal text and keep markup characters out of the page. # goes first.
+        // Labels come from the YAML. Mermaid entity-decodes the diagram source, so markup
+        // characters are written as Mermaid's own #name; codes, which render as literal text. # goes first.
         function mermaidLabel(text) {
             return String(text)
                 .replace(/#/g, '#35;')
