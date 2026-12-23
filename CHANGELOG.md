@@ -4,26 +4,20 @@ All notable changes to the "Pipeline Visualizer" extension will be documented in
 
 ## [1.8.0] - 2026-12-23
 
-Mermaid 13 upgrade.
+Mermaid 13 upgrade and dependency maintenance. Includes the changes prepared as 1.7.2, which was not released separately.
 
 ### Changed
 - **Bundled Mermaid upgraded from 12.4.1 to 13.0.0** — Mermaid 13 is split into `@mermaid-js/*` packages and renders labels as SVG text instead of HTML. The bundled `mermaid.min.js` shrinks from 5.5 MB to 2.5 MB and the packaged extension from 2.2 MB to 1.4 MB. The `initialize` / `run` calls and generated flowchart syntax work unchanged and render under the webview CSP without violations in all eight color themes
 - **Diagram look** — Mermaid 13 draws labels in Arial instead of Trebuchet MS and gives the Start / End nodes the Mermaid theme's fill and border
 - **Diagram node click handling** — Mermaid 13 no longer sets an `id` on flowchart nodes and puts the node id in `data-id` instead; click-to-scroll in `media/webview.js` now reads `data-id`. A webview test covers the click
-
-## [1.7.2] - 2026-12-23
-
-Dependency maintenance; `npm audit` is clean again.
-
-### Changed
 - **`js-yaml` updated from 5.5.0 to 5.6.1** — the YAML parser shipped with the extension
 - `eslint` updated from 10.16.0 to 10.17.0
 - `typescript-eslint`, `@typescript-eslint/parser` and `@typescript-eslint/eslint-plugin` updated from 8.74.0 to 8.77.0
 - `@vscode/test-electron` updated from 3.1.0 to 4.0.0 (requires Node.js 24.5+ for running the tests)
 
 ### Security
-- **Dev dependencies** — not shipped in the extension
-  - `es-toolkit` (Mermaid dependency) updated from 1.53.0 to 1.54.0 in `node_modules` (GHSA-mc5p-3gj7-h877). The `mermaid.min.js` bundled with the extension does not include the affected `compat` `template` function
+- **Dev dependencies** — not shipped in the extension; `npm audit` is clean
+  - `es-toolkit` (GHSA-mc5p-3gj7-h877) — was a Mermaid 12 dependency; Mermaid 13 no longer depends on it. The Mermaid 12 bundle did not include the affected `compat` `template` function
   - `semver` updated from 7.8.5 to 7.8.6 (GHSA-rfgr-cjwv-66j6; through `@vscode/test-electron` and `typescript-eslint`)
 
 ## [1.7.1] - 2026-12-11

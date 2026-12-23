@@ -167,9 +167,6 @@ If you find this extension helpful:
 - **Mermaid 13** — the bundled diagram library is upgraded from 12.4.1 to 13.0.0. The extension download shrinks from 2.2 MB to 1.4 MB
 - **Diagram look** — labels use Arial, and the Start / End nodes follow the diagram theme's colors
 - Clicking a diagram node still scrolls to its stage or job
-
-### 1.7.2
-
 - **YAML parser updated** — `js-yaml` 5.6.1 (from 5.5.0)
 - **Dependency updates** — eslint 10.17.0, typescript-eslint 8.77.0 and @vscode/test-electron 4.0.0
 - **Dev dependency advisories cleared** — `es-toolkit` and `semver` advisories reported by `npm audit` are resolved. Neither affects the shipped extension
